@@ -1,5 +1,3 @@
-export const revalidate = 43200 // 12 hours
-
 const DEV_PRICES = {
   gold: 4541.85,
   silver: 72.91,
@@ -15,10 +13,12 @@ export async function GET() {
   try {
     const [goldRes, silverRes] = await Promise.all([
       fetch('https://www.goldapi.io/api/XAU/USD', {
-        headers: { 'x-access-token': 'goldapi-8a44ca45c2bbb5b3c14107faa7e65bd2-io' }
+        headers: { 'x-access-token': 'goldapi-8a44ca45c2bbb5b3c14107faa7e65bd2-io' },
+        next: { revalidate: 43200 }
       }),
       fetch('https://www.goldapi.io/api/XAG/USD', {
-        headers: { 'x-access-token': 'goldapi-8a44ca45c2bbb5b3c14107faa7e65bd2-io' }
+        headers: { 'x-access-token': 'goldapi-8a44ca45c2bbb5b3c14107faa7e65bd2-io' },
+        next: { revalidate: 43200 }
       })
     ])
 
